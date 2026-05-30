@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- 
+        Title shown in browser tab
+    -->
+    <title>Joke & UV Advisor</title>
+
+
+    <!-- 
+        Connect external CSS file
+        Express serves this from public/style.css
+    -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+
+    <!-- 
+        Main website heading
+    -->
+    <h1>
+
+        😂 Joke and UV Advisor 🌞
+
+    </h1>
+
+
+
+    <!-- 
+        Form sends data to backend route "/check"
+
+        method="POST" means:
+        data is sent securely inside request body
+    -->
+    <form action="/check" method="POST">
+
+
+
+        <!-- 
+            User name input
+        -->
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter Your Name"
+            required
+        >
+
+
+
+        <!-- 
+            Latitude input
+
+            Example:
+            25.3176
+        -->
+        <input
+            type="text"
+            name="lat"
+            placeholder="Latitude"
+            required
+        >
+
+
+
+        <!-- 
+            Longitude input
+
+            Example:
+            82.9739
+
+            IMPORTANT:
+            name="lng" must match backend variable
+        -->
+        <input
+            type="text"
+            name="lng"
+            placeholder="Longitude"
+            required
+        >
+
+
+
+        <!-- 
+            Joke category dropdown
+
+            User selects joke type
+        -->
+        <select name="category">
+
+
+            <!-- Programming jokes -->
+            <option value="Programming">
+
+                Programming
+
+            </option>
+
+
+            <!-- Dark jokes -->
+            <option value="Dark">
+
+                Dark
+
+            </option>
+
+
+            <!-- Pun jokes -->
+            <option value="Pun">
+
+                Pun
+
+            </option>
+
+
+            <!-- Miscellaneous jokes -->
+            <option value="Misc">
+
+                Misc
+
+            </option>
+
+
+            <!-- Random jokes -->
+            <option value="Any">
+
+                Any
+
+            </option>
+
+        </select>
+
+
+
+        <!-- 
+            Submit button
+        -->
+        <button type="submit">
+
+            Check UV & Get Joke
+
+        </button>
+
+    </form>
+
+
+
+    <!-- 
+        Loading spinner section
+
+        Initially hidden using CSS class "hidden"
+
+        Will appear when form submits
+    -->
+    <div id="loader" class="hidden">
+
+
+        <!-- Spinner animation -->
+        <div class="spinner"></div>
+
+
+        <!-- Loading message -->
+        <p>
+
+            Fetching your joke & UV data...
+
+        </p>
+
+    </div>
+
+
+
+    <!-- 
+        JavaScript section
+
+        Used for showing loading spinner
+    -->
+    <script>
+
+        // Select form element
+        const form = document.querySelector("form");
+
+
+        // Select loader div
+        const loader = document.getElementById("loader");
+
+
+        // When form is submitted
+        form.addEventListener("submit", () => {
+
+            // Remove hidden class
+            // Spinner becomes visible
+            loader.classList.remove("hidden");
+
+        });
+
+    </script>
+
+</body>
+
+</html>

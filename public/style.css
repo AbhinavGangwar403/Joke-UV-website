@@ -1,0 +1,342 @@
+/* 
+   Styling for entire webpage
+*/
+body {
+
+    /* Font style for website */
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* Remove default browser margin */
+    margin: 0;
+
+    /* Remove default browser padding */
+    padding: 0;
+
+    /* Full screen height */
+    height: 100vh;
+
+    /* Use Flexbox layout */
+    display: flex;
+
+    /* Horizontally center content */
+    justify-content: center;
+
+    /* Vertically center content */
+    align-items: center;
+
+    /* Arrange elements vertically */
+    flex-direction: column;
+
+    /* Beautiful gradient background */
+    background: linear-gradient(
+        135deg,
+        #ff9a9e,
+        #fad0c4,
+        #fbc2eb,
+        #a18cd1
+    );
+
+    /* Make background larger for animation */
+    background-size: 400% 400%;
+
+    /* Apply animation continuously */
+    animation: gradientMove 10s ease infinite;
+}
+
+
+/* 
+   Background animation
+   Changes gradient position slowly
+*/
+@keyframes gradientMove {
+
+    /* Animation starting point */
+    0% {
+        background-position: 0% 50%;
+    }
+
+    /* Middle point of animation */
+    50% {
+        background-position: 50% 100%;
+    }
+
+    /* End point returns back */
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* 
+   Main heading styling
+*/
+h1 {
+
+    /* White text color */
+    color:#222;
+
+    /* Large heading size */
+    font-size: 3rem;
+
+    /* Space below heading */
+    margin-bottom: 25px;
+
+    /* Soft shadow behind text */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#222;
+    margin-top: 10px;
+}
+
+
+/* 
+   Form container styling
+*/
+form {
+
+    /* Flexbox layout */
+    display: flex;
+
+    /* Arrange inputs vertically */
+    flex-direction: column;
+
+    /* Space between form elements */
+    gap: 18px;
+
+    /* Fixed form width */
+    width: 340px;
+
+    /* Inner spacing */
+    padding: 35px;
+
+    /* Rounded corners */
+    border-radius: 25px;
+
+    /* Transparent glass-like effect */
+    background: rgba(255,255,255,0.2);
+
+    /* Shadow around form */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+
+/* 
+   Input box styling
+*/
+input {
+
+    /* Inner spacing */
+    padding: 14px;
+
+    /* Remove border */
+    border: none;
+
+    /* Remove blue outline on click */
+    outline: none;
+
+    /* Rounded edges */
+    border-radius: 12px;
+
+    /* Text size */
+    font-size: 16px;
+
+    /* Slight white background */
+    background-color: rgba(255,255,255,0.85);
+
+    /* Smooth animation effect */
+    transition: 0.3s;
+}
+
+
+/* 
+   Input effect when clicked/focused
+*/
+input:focus {
+
+    /* Slight zoom effect */
+    transform: scale(1.03);
+
+    /* Glow effect */
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+
+/* 
+   Button styling
+*/
+button {
+
+    /* Inner spacing */
+    padding: 14px;
+
+    /* Remove border */
+    border: none;
+
+    /* Rounded corners */
+    border-radius: 12px;
+
+    /* Text size */
+    font-size: 18px;
+
+    /* Bold text */
+    font-weight: bold;
+
+    /* Pink gradient button */
+    background: linear-gradient(
+        135deg,
+        #ff758c,
+        #ff7eb3
+    );
+
+    /* White text */
+    color: white;
+
+    /* Cursor becomes hand */
+    cursor: pointer;
+
+    /* Smooth animation */
+    transition: all 0.3s ease;
+}
+
+
+/* 
+   Button hover effect
+*/
+button:hover {
+
+    /* Move button slightly upward and enlarge */
+    transform: translateY(-3px) scale(1.03);
+
+    /* Shadow glow effect */
+    box-shadow: 0 8px 20px rgba(255,118,140,0.5);
+}
+
+
+/* 
+   Button click effect
+*/
+button:active {
+
+    /* Slight shrink effect on click */
+    transform: scale(0.98);
+}
+
+
+/* 
+   Paragraph styling
+*/
+p{
+    color:#222;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.result-card{
+
+    width:500px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+
+    text-align:center;
+
+    color:#222;
+
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+a{
+    text-decoration: none;
+
+    color: white;
+
+    background: #ff758c;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    transition: 0.3s;
+}
+
+a:hover{
+    background: #ff4f7b;
+
+    transform: scale(1.05);
+}
+
+select{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    background-color: rgba(255,255,255,0.85);
+
+    cursor:pointer;
+}
+
+.hidden{
+    display:none;
+}
+
+#loader{
+
+    margin-top:20px;
+
+    text-align:center;
+}
+
+.spinner{
+
+    width:60px;
+
+    height:60px;
+
+    border:6px solid rgba(255,255,255,0.3);
+
+    border-top:6px solid white;
+
+    border-radius:50%;
+
+    animation: spin 1s linear infinite;
+
+    margin:auto;
+}
+
+@keyframes spin{
+
+    0%{
+        transform: rotate(0deg);
+    }
+
+    100%{
+        transform: rotate(360deg);
+    }
+}

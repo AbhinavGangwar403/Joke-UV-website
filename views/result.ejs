@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- 
+        Title shown in browser tab
+    -->
+    <title>Results</title>
+
+
+    <!-- 
+        Connect external CSS file
+        This loads all styling from public/style.css
+    -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+
+    <!-- 
+        Main result card container
+
+        Dynamic background color:
+        bgColor comes from backend using:
+        res.render()
+
+        Example:
+        blue for low UV
+        red for extreme UV
+    -->
+    <div class="result-card"
+         style="background-color:<%= bgColor %>">
+
+
+        <!-- 
+            Main heading
+
+            <%= %> means:
+            "Print JavaScript value inside HTML"
+
+            emoji and name are coming from backend
+        -->
+        <h1>
+
+            <!-- UV Emoji -->
+            <%= emoji %>
+
+            <!-- User greeting -->
+            Hello <%= name %> 👋
+
+        </h1>
+
+
+
+        <!-- 
+            Show UV index value
+        -->
+        <h2>
+
+            🌞 UV Index: <%= uvIndex %>
+
+        </h2>
+
+
+
+        <!-- 
+            Show UV advice message
+
+            Example:
+            "Wear sunscreen"
+        -->
+        <p>
+
+            <%= advice %>
+
+        </p>
+
+
+
+        <!-- Horizontal line -->
+        <hr>
+
+
+
+        <!-- Joke section heading -->
+        <h2>
+
+            😂 Your Joke
+
+        </h2>
+
+
+
+        <!-- 
+            Display joke fetched from JokeAPI
+        -->
+        <p>
+
+            <%= joke %>
+
+        </p>
+
+
+
+        <!-- 
+            Link to return to homepage
+
+            "/" means root route
+        -->
+        <a href="/">
+
+            Go Back
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>
